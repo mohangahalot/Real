@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {increment,allowance,budget,weightedBid} from './calc.mjs';
+test('increment moves to next supplied cell',()=>assert.equal(increment([44900,46200,47600],44900),46200));
+test('last cell rejected',()=>assert.throws(()=>increment([1,2],2)));
+test('unknown cell rejected',()=>assert.throws(()=>increment([1,2],3)));
+test('unordered cells rejected',()=>assert.throws(()=>increment([2,1],1)));
+test('allowance below ceiling',()=>assert.equal(allowance(50000,5,4500),2500));
+test('allowance capped',()=>assert.equal(allowance(100000,10,4500),4500));
+test('invalid rate rejected',()=>assert.throws(()=>allowance(100,101,500)));
+test('budget balance and utilisation',()=>assert.deepEqual(budget(100,75),{balance:25,utilisation:75}));
+test('zero grant',()=>assert.deepEqual(budget(0,10),{balance:-10,utilisation:null}));
+test('overspend visible',()=>assert.equal(budget(100,120).balance,-20));
+test('weighted cost',()=>assert.equal(weightedBid([100,200,300],[10,30,60]),250));
+test('invalid weights rejected',()=>assert.throws(()=>weightedBid([100,200],[20,20])));
+test('negative expenditure rejected',()=>assert.throws(()=>budget(100,-1)));
+test('blank values rejected',()=>assert.throws(()=>allowance('',5,100)));
+test('whitespace rejected',()=>assert.throws(()=>allowance('  ',5,100)));
+test('boolean rejected',()=>assert.throws(()=>budget(true,1)));
