@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {reconcileGrant,compareBids,matchInvoices,paymentSchedule} from './finance.mjs';
+test('grant exact cents',()=>assert.equal(reconcileGrant({opening:'0.10',receipts:['0.20'],interest:[],expenditure:['0.10'],refunds:[]}).closing,'0.20'));
+test('grant deficit',()=>assert.equal(reconcileGrant({opening:0,receipts:[],interest:[],expenditure:[1],refunds:[]}).deficit,true));
+test('grant refunds',()=>assert.equal(reconcileGrant({opening:100,receipts:[50],interest:[2],expenditure:[20],refunds:[10]}).closing,'122.00'));
+test('bids rank totals',()=>assert.equal(compareBids([{id:'a',items:[5,5]},{id:'b',items:[4,5]}])[0].id,'b'));
+test('ties retained',()=>assert.equal(compareBids([{id:'a',items:[1]},{id:'b',items:[1]}]).filter(x=>x.lowest).length,2));
+test('bid widths checked',()=>assert.throws(()=>compareBids([{id:'a',items:[1]},{id:'b',items:[1,2]}])));
+test('duplicate bid IDs',()=>assert.throws(()=>compareBids([{id:'a',items:[1]},{id:'a',items:[2]}])));
+test('invoice match',()=>assert.equal(matchInvoices([{id:'a',amount:1}],[{id:'a',amount:'1.00'}])[0].status,'matched'));
+test('invoice difference',()=>assert.equal(matchInvoices([{id:'a',amount:1}],[{id:'a',amount:2}])[0].difference,'-1.00'));
+test('invoice missing on either side',()=>assert.deepEqual(matchInvoices([{id:'a',amount:1}],[{id:'b',amount:2}]).map(x=>x.status),['books-only','statement-only']));
+test('duplicate invoice rejected',()=>assert.throws(()=>matchInvoices([{id:'a',amount:1},{id:'a',amount:2}],[])));
+test('payment outstanding',()=>assert.equal(paymentSchedule(100,[20,30]).outstanding,'50.00'));
+test('payment overpaid',()=>assert.equal(paymentSchedule(10,[20]).overpaid,true));
+test('subpaise rejected',()=>assert.throws(()=>paymentSchedule('1.001',[])));
+test('negative rejected',()=>assert.throws(()=>paymentSchedule(-1,[])));
+test('boolean rejected',()=>assert.throws(()=>paymentSchedule(true,[])));
