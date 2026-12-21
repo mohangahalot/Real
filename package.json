@@ -9,7 +9,7 @@
     "./cpc8": "./cpc8.mjs"
   },
   "scripts": {
-    "test": "node --test tests.mjs finance.test.mjs pay.test.mjs cpc8.test.mjs",
+    "test": "node --test tests.mjs finance.test.mjs pay.test.mjs cpc8.test.mjs amount.test.mjs",
     "start": "python3 -m http.server 8000"
   },
   "license": "MIT",
