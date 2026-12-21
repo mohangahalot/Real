@@ -1,5 +1,4 @@
 import { promotionPay } from './pay.mjs';
-import { amount } from './amount.mjs';
 const $ = id => document.getElementById(id);
 const inr = n => '₹' + new Intl.NumberFormat('en-IN').format(n);
 const cells = id => $(id).value.split(/[\s,]+/).filter(Boolean);
@@ -8,7 +7,7 @@ $('form').addEventListener('submit', e => {
   e.preventDefault();
   const out = $('result');
   try {
-    const r = promotionPay({ lowerCells: cells('lower'), higherCells: cells('higher'), currentPay: amount($('pay').value) });
+    const r = promotionPay({ lowerCells: cells('lower'), higherCells: cells('higher'), currentPay: $('pay').value });
     const a = r.fromPromotion, b = r.fromNextIncrement;
     const lines = ['Option 1: from date of promotion',
       `One increment in lower level: ${inr(a.notional)}`,
