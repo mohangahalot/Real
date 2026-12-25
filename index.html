@@ -1,1 +1,48 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenGov India</title><style>body{font:17px system-ui,sans-serif;background:#f4f6f8;color:#172b40;max-width:960px;margin:auto;padding:24px}header{border-bottom:3px solid #147d77}h1{font-size:2.5rem}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}section{background:white;border:1px solid #d7dfe7;border-radius:12px;padding:20px}label{display:block;margin:12px 0}input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #778899;border-radius:5px;font:inherit}button{background:#125e59;color:white;padding:10px 18px;border:0;border-radius:6px;font:inherit}output{display:block;margin-top:15px;font-weight:bold;white-space:pre-wrap}small{display:block;margin:16px 0}a{color:#125e59}</style><header><small>INDEPENDENT OPEN-SOURCE TOOLKIT · v0.4.0</small><h1>OpenGov India</h1><p>Transparent administrative arithmetic, without uploading personal information.</p></header><p>Enter verified applicable values. These tools do not establish legal entitlement or replace official approval.</p><p><a href="finance.html">Open finance reconciliation lab — four additional utilities</a></p><p><a href="pay.html">Open pay fixation on promotion: compare both options</a></p><p><a href="cpc8.html">Open presumptive 8th CPC pay: estimate only</a></p><main id="tools"></main><footer><small>All processing is local. No affiliation with any government body. <a href="https://doe.gov.in/">Department of Expenditure</a> · <a href="https://dopt.gov.in/">Department of Personnel and Training</a></small></footer><script type="module" src="app.mjs"></script></html>
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenGov India</title>
+<style>
+body{font:17px system-ui,sans-serif;background:#f4f6f8;color:#172b40;max-width:960px;margin:auto;padding:24px}
+header{border-bottom:3px solid #147d77}
+.header-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.lang-switch{display:inline-flex;gap:6px}
+.lang-switch button{padding:6px 12px;font-size:0.9rem;background:white;color:#125e59;border:1px solid #125e59}
+.lang-switch button[aria-pressed="true"]{background:#125e59;color:white}
+h1{font-size:2.5rem}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+section{background:white;border:1px solid #d7dfe7;border-radius:12px;padding:20px}
+label{display:block;margin:12px 0}
+label span{display:block;margin-bottom:4px}
+input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #778899;border-radius:5px;font:inherit}
+button{background:#125e59;color:white;padding:10px 18px;border:0;border-radius:6px;font:inherit;cursor:pointer}
+output{display:block;margin-top:15px;font-weight:bold;white-space:pre-wrap}
+small{display:block;margin:16px 0}
+a{color:#125e59}
+</style>
+<header>
+  <div class="header-top">
+    <small data-i18n="header.tagline">INDEPENDENT OPEN-SOURCE TOOLKIT · v0.4.0</small>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="langLabel">
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">हिन्दी</button>
+    </div>
+  </div>
+  <h1 data-i18n="header.title">OpenGov India</h1>
+  <p data-i18n="header.subtitle">Transparent administrative arithmetic, without uploading personal information.</p>
+</header>
+<p data-i18n="intro.disclaimer">Enter verified applicable values. These tools do not establish legal entitlement or replace official approval.</p>
+<p><a href="finance.html" data-i18n="nav.finance">Open finance reconciliation lab — four additional utilities</a></p>
+<p><a href="pay.html" data-i18n="nav.pay">Open pay fixation on promotion: compare both options</a></p>
+<p><a href="cpc8.html" data-i18n="nav.cpc8">Open presumptive 8th CPC pay: estimate only</a></p>
+<main id="tools"></main>
+<footer>
+  <small>
+    <span data-i18n="footer.note">All processing is local. No affiliation with any government body.</span>
+    <a href="https://doe.gov.in/" data-i18n="footer.doe">Department of Expenditure</a> ·
+    <a href="https://dopt.gov.in/" data-i18n="footer.dopt">Department of Personnel and Training</a>
+  </small>
+</footer>
+<script type="module" src="app.mjs"></script>
+</html>

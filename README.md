@@ -25,3 +25,21 @@ All calculations run locally. No telemetry or external dependencies. Initial imp
 New contributors: see the [starter tasks](docs/STARTER_ISSUES.md).
 
 MIT licence. Contributions and verified public rule references are welcome.
+
+## Hindi Language Support
+
+The main page (`index.html`) includes an **English** / **हिन्दी** language switcher in the header, defaulting to English (`en`) and updating the document `lang` attribute between `en` and `hi` (`finance.html`, `pay.html`, and `cpc8.html` remain English-only).
+
+- **Full main-page translation:** Switching languages translates static page text, navigation links, footer text, all four calculator headings, input labels, placeholders (keeping ASCII numeric examples), `Calculate` buttons, calculation results, and validation messages via `i18n.mjs`.
+- **State preservation:** Switching between English and Hindi preserves entered input values, keeps calculation formulas and numeric results unchanged, and updates already-displayed results or errors to the selected language.
+- **Improved numeric validation:**
+  - Alphabetic or non-numeric characters: `Only numbers are allowed.` (`केवल संख्याएँ अनुमत हैं।`)
+  - Negative numbers: `Negative values are not allowed.` (`ऋणात्मक मान अनुमत नहीं हैं।`)
+  - Empty required fields: `This field is required.` (`यह फ़ील्ड आवश्यक है।`)
+  - Decimals in integer-only pay matrix fields: `Only whole numbers are allowed.` (`केवल पूर्ण संख्याएँ अनुमत हैं।`)
+  - Valid numeric inputs (including decimals on allowance, budget, and weighted bid fields) continue working normally.
+- **Local setup and tests:**
+  - Start locally with `npm start` or `python3 -m http.server 8000` (`python -m http.server 8000` on Windows) and open http://localhost:8000.
+  - Run tests with `npm test` (`node --test tests.mjs finance.test.mjs pay.test.mjs cpc8.test.mjs`, Node 20+; 90 tests passing).
+
+See [Hindi support documentation](docs/HINDI_SUPPORT.md) for implementation details.
